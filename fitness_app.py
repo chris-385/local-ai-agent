@@ -1,15 +1,16 @@
 import streamlit as st
 import fitness_core as core
-from fitness_ui import profile_label, request_dialog, reset_profile_session, show_requested_dialog
+from fitness_ui import apply_global_styles, mobile_navigation, profile_label, request_dialog, reset_profile_session, show_requested_dialog
 
 st.set_page_config(
     page_title='FitCoach AI',
     page_icon='assets/fitcoach-ai-logo.svg',
     layout='wide',
-    initial_sidebar_state='expanded',
+    initial_sidebar_state='auto',
 )
 
-st.logo('assets/fitcoach-ai-logo.svg', size='large')
+apply_global_styles()
+st.logo('assets/fitcoach-ai-logo.svg', size='medium')
 
 
 @st.cache_data(ttl=15, max_entries=1)
@@ -32,7 +33,7 @@ st.session_state.setdefault('fitness_chat', [])
 st.session_state.setdefault('coach_actions', {})
 
 page = st.navigation([
-    st.Page('fitness_pages/overview.py', title='Home', icon=':material/home:', default=True),
+    st.Page('fitness_pages/overview.py', title='Diary', icon=':material/today:', default=True),
     st.Page('fitness_pages/training.py', title='Training', icon=':material/fitness_center:'),
     st.Page('fitness_pages/nutrition.py', title='Nutrition', icon=':material/restaurant:'),
     st.Page('fitness_pages/coach.py', title='AI Coach', icon=':material/auto_awesome:'),
@@ -52,7 +53,7 @@ with st.sidebar:
             format_func=lambda pid: profile_label(profiles[pid]),
             on_change=reset_profile_session,
         )
-        with st.container(horizontal=True):
+        with st.container(horizontal=True, gap='xsmall'):
             st.button('New', icon=':material/person_add:', key='new_profile_button', width='stretch', on_click=request_dialog, args=('new',))
             st.button('Edit', icon=':material/edit:', key='edit_profile_button', width='stretch', on_click=request_dialog, args=('edit',))
     st.space('stretch')
@@ -68,3 +69,4 @@ with st.sidebar:
 
 show_requested_dialog()
 page.run()
+mobile_navigation()

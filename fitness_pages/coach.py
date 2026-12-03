@@ -13,7 +13,7 @@ SUGGESTIONS={
     'How do I get started?':('How do I get started with my goal?',None,'Ask a question',':material/flag:'),
 }
 
-with st.container(horizontal=True,vertical_alignment='center'):
+with st.container(horizontal=True,vertical_alignment='center',key='coach_toolbar'):
     with st.container(width='stretch'):
         page_header('AI Coach','Ask anything about training and nutrition.',':material/auto_awesome:')
     chats=data('coach_chat')
@@ -49,7 +49,7 @@ def adoption_actions(content,index,action):
             active=plans[-1]
             proposal=st.selectbox('Suggested exercise',exercise_lines(content),key=f'proposal_{index}')
             suggestion=st.text_area('Review and edit exercise',proposal,key=f'exercise_text_{index}_'+hashlib.sha256(proposal.encode()).hexdigest()[:8])
-            operation=st.radio('Action',['Add','Replace'],key=f'operation_{index}',horizontal=True)
+            operation=st.segmented_control('Action',['Add','Replace'],default='Add',key=f'operation_{index}',width='stretch')
             day=st.text_input('Training day / session',placeholder='e.g. Monday or Upper body A',key=f'day_{index}')
             replacement=None
             if operation=='Replace':
@@ -93,10 +93,10 @@ def adoption_actions(content,index,action):
 
 suggested=None
 if not st.session_state.fitness_chat:
-    with st.container(border=True,horizontal_alignment='center'):
+    with st.container(border=True,horizontal_alignment='center',key='coach_starter'):
         st.subheader('What would you like to achieve today?',anchor=False)
         st.caption('Pick a suggestion or type your own question below.')
-        with st.container(horizontal=True,horizontal_alignment='center'):
+        with st.container(horizontal=True,horizontal_alignment='center',gap='xsmall'):
             for label,(_,_,_,icon) in SUGGESTIONS.items():
                 if st.button(label,icon=icon,key='suggest_'+label):
                     suggested=label

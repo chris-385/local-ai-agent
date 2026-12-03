@@ -51,7 +51,8 @@ class SectionTests(unittest.TestCase):
         self.app.segmented_control(key='training_view').set_value('Progress').run()
         self.assertFalse(self.app.exception)
         self.assertEqual(self.app.metric[0].value,'1')
-        self.assertTrue(self.app.dataframe)
+        self.assertEqual(self.app.selectbox(key='progress_exercise').value,'Squat')
+        self.assertTrue(any(b.label=='Remove' for b in self.app.button))
 
     def test_workout_requires_name(self):
         self.page('training')
@@ -125,7 +126,7 @@ class SectionTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
         self.assertIn('Bench press',core.records('training_plan')[-1]['content'])
         self.assertIn('Squat',core.records('training_plan')[-1]['content'])
-        self.app.radio[0].set_value('Replace').run()
+        next(x for x in self.app.segmented_control if x.label=='Action').set_value('Replace').run()
         next(x for x in self.app.text_input if x.label=='Training day / session').set_value('Monday')
         self.button('Replace exercise').click().run()
         self.assertFalse(self.app.exception)
